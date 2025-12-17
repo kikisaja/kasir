@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Kasir Sederhana</title>
+    <style>
+        /* CSS: Mengatur tampilan */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+        }
+
+        h2 { text-align: center; color: #333; }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Agar padding tidak merusak lebar */
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        button:hover { background-color: #27ae60; }
+
+        .receipt {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 2px dashed #eee;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .total-price {
+            font-weight: bold;
+            color: #e74c3c;
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Kasir Toko Kita</h2>
+    
+    <div class="input-group">
+        <label for="namaBarang">Nama Barang</label>
+        <input type="text" id="namaBarang" placeholder="Contoh: Kopi Susu">
+    </div>
+
+    <div class="input-group">
+        <label for="hargaBarang">Harga Satuan (Rp)</label>
+        <input type="number" id="hargaBarang" placeholder="0">
+    </div>
+
+    <div class="input-group">
+        <label for="jumlahBarang">Jumlah Beli</label>
+        <input type="number" id="jumlahBarang" value="1">
+    </div>
+
+    <button onclick="hitungTotal()">Hitung Total</button>
+
+    <div class="receipt" id="struk" style="display: none;">
+        <div class="result-item">
+            <span>Barang:</span>
+            <span id="resNama">-</span>
+        </div>
+        <div class="result-item">
+            <span>Subtotal:</span>
+            <span id="resSubtotal">-</span>
+        </div>
+        <hr>
+        <div class="result-item total-price">
+            <span>TOTAL:</span>
+            <span id="resTotal">Rp 0</span>
+        </div>
+    </div>
+</div>
+
+<script>
+    // JavaScript: Logika Perhitungan
+    function hitungTotal() {
+        // 1. Ambil data dari input
+        const nama = document.getElementById('namaBarang').value;
+        const harga = parseFloat(document.getElementById('hargaBarang').value);
+        const jumlah = parseInt(document.getElementById('jumlahBarang').value);
+        const strukDiv = document.getElementById('struk');
+
+        // 2. Validasi sederhana
+        if (nama === "" || isNaN(harga) || isNaN(jumlah)) {
+            alert("Harap isi semua data dengan benar!");
+            return;
+        }
+
+        // 3. Proses Hitung
+        const total = harga * jumlah;
+
+        // 4. Tampilkan hasil ke layar
+        document.getElementById('resNama').innerText = nama;
+        document.getElementById('resSubtotal').innerText = jumlah + " x Rp " + harga.toLocaleString('id-ID');
+        document.getElementById('resTotal').innerText = "Rp " + total.toLocaleString('id-ID');
+
+        // Munculkan bagian struk
+        strukDiv.style.display = "block";
+    }
+</script>
+
+</body>
+</html>
